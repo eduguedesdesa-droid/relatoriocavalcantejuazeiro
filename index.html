@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação Estratégico - EQUIPE 2 - Meta R$ 1.5M</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-principal: #FF6B35;
+            --cor-secundaria: #FF8C42;
+            --cor-sucesso: #34c759;
+            --cor-aviso: #ff9500;
+            --cor-critico: #ff3b30;
+            --cor-texto: #1d1d1f;
+            --cor-cinza: #8e8e93;
+            --cor-fundo: #f5f5f7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--cor-principal) 0%, var(--cor-secundaria) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .meta-display {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 30px 60px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-dark {
+            background: var(--cor-fundo);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            text-align: center;
+            color: var(--cor-cinza);
+            margin-bottom: 60px;
+            font-weight: 400;
+        }
+
+        /* MÉTRICAS */
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .metrica-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .metrica-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .metrica-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-cinza);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .metrica-value {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--cor-texto);
+        }
+
+        .metrica-value.success { color: var(--cor-sucesso); }
+        .metrica-value.warning { color: var(--cor-aviso); }
+        .metrica-value.critical { color: var(--cor-critico); }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin: 60px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .progress-label {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 50px;
+            background: #e8e8ed;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 25px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: width 2s ease;
+            animation: fillProgress 2s ease;
+        }
+
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+
+        /* RANKING CARDS */
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .ranking-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ranking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .ranking-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .ranking-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .ranking-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .ranking-propostas {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--cor-fundo);
+            border-radius: 15px;
+            font-size: 1rem;
+        }
+
+        .ranking-propostas strong {
+            color: var(--cor-principal);
+            font-size: 1.1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 15px;
+            background: var(--cor-aviso);
+            color: white;
+        }
+
+        .ranking-falta {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--cor-fundo);
+            font-size: 1.1rem;
+        }
+
+        .ranking-falta strong {
+            color: var(--cor-critico);
+        }
+
+        /* POTENCIAL BOX */
+        .potencial-box {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--cor-principal);
+        }
+
+        .potencial-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--cor-principal);
+        }
+
+        .potencial-item {
+            padding: 25px;
+            background: var(--cor-fundo);
+            border-radius: 20px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .potencial-item .vendedor {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .potencial-item .valor {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--cor-principal);
+        }
+
+        /* PROJEÇÃO BOX */
+        .projecao-box {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--cor-principal);
+        }
+
+        .projecao-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--cor-principal);
+        }
+
+        .projecao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .projecao-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--cor-fundo);
+            border-radius: 20px;
+        }
+
+        .projecao-item .label {
+            font-size: 0.9rem;
+            color: var(--cor-cinza);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .projecao-item .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--cor-principal);
+        }
+
+        .projecao-explicacao {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border-left: 4px solid var(--cor-principal);
+        }
+
+        .projecao-explicacao p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* CENÁRIOS TABLE */
+        .cenarios-table {
+            width: 100%;
+            margin: 40px 0;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .cenarios-table th {
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: white;
+            padding: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .cenarios-table td {
+            padding: 25px;
+            border-bottom: 1px solid var(--cor-fundo);
+            font-size: 1.1rem;
+        }
+
+        .cenarios-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cenarios-table .cenario-nome {
+            font-weight: 700;
+            color: var(--cor-principal);
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 8px solid var(--cor-principal);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-day {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--cor-principal);
+            margin-bottom: 15px;
+        }
+
+        .timeline-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* CTA FINAL */
+        .cta-final {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final::before {
+            content: '🚀';
+            position: absolute;
+            font-size: 25rem;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-final h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-final p {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 60px 20px; }
+        }
+
+        /* ANIMAÇÕES */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>R$ 1.500.000</h1>
+            <p class="subtitle">EQUIPE 2 - Plano de Ação Semanal</p>
+            <div class="meta-display">5,33% Concluído</div>
+            <div class="meta-display" style="font-size: 2rem; background: rgba(255,255,255,0.25);">
+                Faltam R$ 1.420.000 | 5 dias restantes
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('situacao').scrollIntoView()">↓</div>
+    </section>
+
+    <!-- SITUAÇÃO ATUAL -->
+    <section class="section" id="situacao">
+        <h2 class="section-title">Situação Atual</h2>
+        <p class="section-subtitle">Panorama da Equipe</p>
+
+        <div class="metricas-grid">
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Meta Total</div>
+                <div class="metrica-value">R$ 1,5M</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Realizado</div>
+                <div class="metrica-value warning">R$ 80K</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Falta</div>
+                <div class="metrica-value critical">R$ 1,42M</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Dias Restantes</div>
+                <div class="metrica-value warning">5 dias</div>
+            </div>
+        </div>
+
+        <div class="progress-container fade-in">
+            <div class="progress-label">Progresso da Meta</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 5.33%;">5,33%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RANKING INDIVIDUAL -->
+    <section class="section section-dark">
+        <h2 class="section-title">Ranking Individual</h2>
+        <p class="section-subtitle">Desempenho de Cada Vendedor</p>
+
+        <div class="ranking-grid">
+            <div class="ranking-card fade-in">
+                <div class="ranking-icon">💼</div>
+                <div class="ranking-name">VITÓRIA</div>
+                <div class="ranking-value">R$ 80.000</div>
+                <div class="status-badge">26,67% da meta</div>
+                <div class="ranking-propostas">
+                    <strong>✅ 1 PROPOSTA ABERTA</strong><br>
+                    Ticket: R$ 200.000
+                </div>
+                <div class="ranking-falta">
+                    Falta: <strong>R$ 220.000</strong>
+                </div>
+            </div>
+
+            <div class="ranking-card fade-in">
+                <div class="ranking-icon">💼</div>
+                <div class="ranking-name">ISAAC</div>
+                <div class="ranking-value">R$ 0</div>
+                <div class="status-badge">0% da meta</div>
+                <div class="ranking-falta">
+                    Falta: <strong>R$ 300.000</strong><br>
+                    Histórico: 9 visitas, 0 fechamentos
+                </div>
+            </div>
+
+            <div class="ranking-card fade-in">
+                <div class="ranking-icon">💼</div>
+                <div class="ranking-name">SALATHIEL</div>
+                <div class="ranking-value">R$ 0</div>
+                <div class="status-badge">0% da meta</div>
+                <div class="ranking-falta">
+                    Falta: <strong>R$ 300.000</strong><br>
+                    Histórico: 5 visitas, 0 fechamentos
+                </div>
+            </div>
+
+            <div class="ranking-card fade-in">
+                <div class="ranking-icon">💼</div>
+                <div class="ranking-name">CAROL</div>
+                <div class="ranking-value">R$ 0</div>
+                <div class="status-badge">0% da meta</div>
+                <div class="ranking-falta">
+                    Falta: <strong>R$ 300.000</strong><br>
+                    Histórico: 2 visitas, 0 fechamentos
+                </div>
+            </div>
+
+            <div class="ranking-card fade-in">
+                <div class="ranking-icon">💼</div>
+                <div class="ranking-name">RAFAELA</div>
+                <div class="ranking-value">R$ 0</div>
+                <div class="status-badge">0% da meta</div>
+                <div class="ranking-falta">
+                    Falta: <strong>R$ 300.000</strong><br>
+                    Histórico: 1 visita, 0 fechamentos
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POTENCIAL IMEDIATO -->
+    <section class="section">
+        <h2 class="section-title">Potencial Imediato</h2>
+        <p class="section-subtitle">1 Proposta em Aberto</p>
+
+        <div class="potencial-box fade-in">
+            <h3>💰 Proposta que Pode Fechar Esta Semana</h3>
+            
+            <div class="potencial-item">
+                <div>
+                    <div class="vendedor">VITÓRIA</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-cinza); margin-top: 5px;">1 proposta aberta</div>
+                </div>
+                <div class="valor">R$ 200.000</div>
+            </div>
+
+            <div style="background: rgba(255, 107, 53, 0.1); padding: 30px; border-radius: 20px; margin-top: 40px;">
+                <h4 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--cor-principal);">🎯 Impacto se Fechar:</h4>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    • VITÓRIA chegará a <strong>R$ 280.000</strong> (93% da meta individual!)<br>
+                    • Faltarão apenas <strong>R$ 20.000</strong> para ela bater meta<br>
+                    • Equipe terá <strong>R$ 280.000</strong> total (18,67% da meta)<br>
+                    • <strong>PRIORIDADE MÁXIMA:</strong> Fechar esta proposta!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUMO 3 SEMANAS -->
+    <section class="section section-dark">
+        <h2 class="section-title">Resumo das Últimas 3 Semanas</h2>
+        <p class="section-subtitle">Performance Histórica da Equipe</p>
+
+        <div style="background: white; border-radius: 30px; padding: 50px; margin-bottom: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+            <h3 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center; color: var(--cor-principal);">📊 Totais da Equipe (3 semanas)</h3>
+            
+            <div class="metricas-grid" style="margin: 0;">
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Anúncios</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">1.759</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Retornos</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">852</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Números</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">344</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Ligações</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">657</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Agendamentos</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">74</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Visitas</div>
+                    <div class="metrica-value" style="color: var(--cor-aviso);">22</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Fechamentos</div>
+                    <div class="metrica-value critical">1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Individual -->
+        <h3 style="font-size: 2rem; margin: 60px 0 40px 0; text-align: center;">Performance Individual (3 semanas)</h3>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+            <!-- VITÓRIA -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-principal); border-bottom: 3px solid var(--cor-principal); padding-bottom: 15px;">VITÓRIA</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">395</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Ligações</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">121</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">14</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">5</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">1</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>1,7</strong> visitas | <strong>0,33</strong> fechamentos</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-sucesso); margin-top: 10px; font-weight: 600;">Taxa conversão: 20%</div>
+                </div>
+            </div>
+
+            <!-- ISAAC -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-aviso); border-bottom: 3px solid var(--cor-aviso); padding-bottom: 15px;">ISAAC</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">432</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Ligações</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">139</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">16</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">9</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">0</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>3,0</strong> visitas | <strong>0</strong> fechamentos</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-critico); margin-top: 10px; font-weight: 600;">Precisa melhorar conversão!</div>
+                </div>
+            </div>
+
+            <!-- SALATHIEL -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-aviso); border-bottom: 3px solid var(--cor-aviso); padding-bottom: 15px;">SALATHIEL</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">578</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Ligações</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">155</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">11</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">5</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">0</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>1,7</strong> visitas | <strong>0</strong> fechamentos</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-critico); margin-top: 10px; font-weight: 600;">Precisa melhorar conversão!</div>
+                </div>
+            </div>
+
+            <!-- CAROL -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-aviso); border-bottom: 3px solid var(--cor-aviso); padding-bottom: 15px;">CAROL</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">385</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Ligações</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">126</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">14</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">2</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">0</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>0,7</strong> visitas | <strong>0</strong> fechamentos</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-critico); margin-top: 10px; font-weight: 600;">Precisa aumentar visitas!</div>
+                </div>
+            </div>
+
+            <!-- RAFAELA -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-aviso); border-bottom: 3px solid var(--cor-aviso); padding-bottom: 15px;">RAFAELA</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">568</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Ligações</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">136</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">10</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">1</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-critico);">0</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>0,3</strong> visitas | <strong>0</strong> fechamentos</div>
+                    <div style="font-size: 0.95rem; color: var(--cor-critico); margin-top: 10px; font-weight: 600;">Precisa aumentar visitas!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJEÇÕES DETALHADAS -->
+    <section class="section">
+        <h2 class="section-title">Projeções Detalhadas</h2>
+        <p class="section-subtitle">Metas para os próximos 5 dias</p>
+
+        <div style="background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria)); color: white; border-radius: 30px; padding: 50px; margin-bottom: 60px; text-align: center;">
+            <h3 style="font-size: 2.5rem; margin-bottom: 20px;">⚠️ IMPORTANTE</h3>
+            <p style="font-size: 1.5rem; line-height: 1.8;">
+                A equipe PRECISA de <strong>treinamento em técnicas de fechamento</strong> urgente!<br>
+                22 visitas geraram apenas 1 fechamento (4,5% conversão).<br>
+                <span style="font-size: 1.8rem; display: block; margin-top: 30px; font-weight: 800;">
+                    Com treinamento, a conversão pode chegar a 15-20%!
+                </span>
+            </p>
+        </div>
+
+        <!-- VITÓRIA -->
+        <div class="projecao-box fade-in">
+            <h3>🎯 VITÓRIA - Melhor Conversão da Equipe</h3>
+            
+            <div style="background: rgba(52, 199, 89, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-sucesso);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 15px;">
+                    ✅ 20% DE CONVERSÃO - MELHOR DA EQUIPE!
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Situação:</strong> R$ 80.000 realizados | Falta: R$ 220.000<br>
+                    <strong>Proposta aberta:</strong> R$ 200.000 (PRIORIDADE!)<br>
+                    <strong>Se fechar proposta:</strong> Faltarão apenas R$ 20.000!
+                </p>
+            </div>
+
+            <h4 style="font-size: 1.8rem; margin: 30px 0 20px 0; color: var(--cor-principal);">📊 Meta Semanal (5 dias):</h4>
+            
+            <div class="projecao-grid">
+                <div class="projecao-item">
+                    <div class="label">Fechamentos</div>
+                    <div class="value">2</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Visitas</div>
+                    <div class="value">8</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Agendamentos</div>
+                    <div class="value">23</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Ligações</div>
+                    <div class="value">197</div>
+                </div>
+            </div>
+
+            <div class="projecao-explicacao">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-principal);">📈 Como chegamos nesses números:</h4>
+                <p><strong>Baseado no seu histórico de 20% conversão:</strong></p>
+                <p>• Ticket médio: R$ 135.000 | Falta: R$ 220.000 = 1,6 fechamentos (≈2)</p>
+                <p>• Com 20% conversão = 8 visitas necessárias</p>
+                <p>• Taxa histórica 35,7% agend→visita = 23 agendamentos</p>
+                <p>• Taxa histórica 11,6% lig→agend = 197 ligações</p>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 10px;">
+                        🎯 META DIÁRIA VITÓRIA:
+                    </p>
+                    <p>• <strong>39 ligações por dia</strong></p>
+                    <p>• <strong>5 agendamentos por dia</strong></p>
+                    <p>• <strong>2 visitas por dia</strong></p>
+                    <p style="margin-top: 15px; color: var(--cor-sucesso); font-weight: 700;">
+                        SE fechar proposta de R$ 200k = META BATIDA! 🎉
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEMAIS VENDEDORES -->
+        <div style="background: linear-gradient(135deg, var(--cor-aviso), #e68900); color: white; border-radius: 30px; padding: 50px; margin: 60px 0; text-align: center;">
+            <h3 style="font-size: 2.5rem; margin-bottom: 30px;">💪 ISAAC, CAROL, SALATHIEL E RAFAELA</h3>
+            <p style="font-size: 1.5rem; line-height: 1.8; margin-bottom: 30px;">
+                Vocês PRECISAM melhorar a conversão em visitas!<br>
+                <strong>22 visitas em 3 semanas resultaram em apenas 1 fechamento.</strong>
+            </p>
+            <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 20px;">
+                <p style="font-size: 1.3rem; line-height: 1.8;">
+                    <strong>O que fazer:</strong><br><br>
+                    1. 🎓 Buscar treinamento em técnicas de fechamento<br>
+                    2. 👁️ Observar como Vitória consegue 20% de conversão<br>
+                    3. 📊 Aumentar VOLUME de atividades esta semana<br>
+                    4. 🤝 Pedir apoio do gerente nas visitas<br><br>
+                    <strong style="font-size: 1.5rem;">CADA VISITA É UMA OPORTUNIDADE!<br>
+                    Não podemos desperdiçar nenhuma!</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- ISAAC -->
+        <div class="projecao-box fade-in">
+            <h3>🎯 ISAAC - Mais Visitas, Precisa Converter</h3>
+            
+            <div style="background: rgba(255, 149, 0, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-aviso);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-aviso); margin-bottom: 15px;">
+                    ⚠️ 9 VISITAS EM 3 SEMANAS, 0 FECHAMENTOS
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Problema:</strong> Não está fechando nas visitas<br>
+                    <strong>Potencial:</strong> Se conseguir 15% conversão, pode fazer 2-3 vendas!
+                </p>
+            </div>
+
+            <h4 style="font-size: 1.8rem; margin: 30px 0 20px 0; color: var(--cor-principal);">📊 Meta para esta semana:</h4>
+            
+            <div class="projecao-grid">
+                <div class="projecao-item">
+                    <div class="label">Meta Realista</div>
+                    <div class="value">2-3</div>
+                    <div style="font-size: 0.9rem; margin-top: 5px;">fechamentos</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Visitas</div>
+                    <div class="value">15</div>
+                    <div style="font-size: 0.9rem; margin-top: 5px;">3/dia</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Agendamentos</div>
+                    <div class="value">27</div>
+                    <div style="font-size: 0.9rem; margin-top: 5px;">5-6/dia</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Ligações</div>
+                    <div class="value">235</div>
+                    <div style="font-size: 0.9rem; margin-top: 5px;">47/dia</div>
+                </div>
+            </div>
+
+            <div class="projecao-explicacao">
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-aviso); margin-bottom: 15px;">
+                    💡 Isaac: você consegue gerar visitas (média 3/semana)!
+                </p>
+                <p>O problema não é volume, é CONVERSÃO. Você precisa aprender a fechar!</p>
+                <p><strong>Ação urgente:</strong> Peça pro gerente te acompanhar nas visitas. Veja o que Vitória faz diferente.</p>
+                <p style="margin-top: 15px; padding: 15px; background: white; border-radius: 10px; font-weight: 700; color: var(--cor-principal);">
+                    Se conseguir 15% de conversão com 15 visitas = 2-3 vendas = R$ 270-405k!
+                </p>
+            </div>
+        </div>
+
+        <!-- CAROL, SALATHIEL, RAFAELA (resumido) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 40px;">
+            <div class="projecao-box" style="margin: 0;">
+                <h3 style="font-size: 1.8rem;">🎯 CAROL</h3>
+                <p style="margin: 20px 0;"><strong>Problema:</strong> Apenas 2 visitas em 3 semanas</p>
+                <p><strong>Meta realista:</strong> 1-2 vendas (R$ 135-270k)</p>
+                <p style="margin-top: 15px;"><strong>Precisa:</strong> Aumentar visitas para 10-12 esta semana</p>
+                <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                    <strong>Meta diária:</strong> 2 visitas/dia | 6 agendamentos/dia
+                </p>
+            </div>
+
+            <div class="projecao-box" style="margin: 0;">
+                <h3 style="font-size: 1.8rem;">🎯 SALATHIEL</h3>
+                <p style="margin: 20px 0;"><strong>Problema:</strong> 578 anúncios, só 5 visitas</p>
+                <p><strong>Meta realista:</strong> 1-2 vendas (R$ 135-270k)</p>
+                <p style="margin-top: 15px;"><strong>Precisa:</strong> Melhorar conversão em visitas</p>
+                <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                    <strong>Meta diária:</strong> 2 visitas/dia | 5 agendamentos/dia
+                </p>
+            </div>
+
+            <div class="projecao-box" style="margin: 0;">
+                <h3 style="font-size: 1.8rem;">🎯 RAFAELA</h3>
+                <p style="margin: 20px 0;"><strong>Problema:</strong> 1 visita em 3 semanas</p>
+                <p><strong>Meta realista:</strong> 1 venda (R$ 135k)</p>
+                <p style="margin-top: 15px;"><strong>Precisa:</strong> URGENTE aumentar visitas</p>
+                <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                    <strong>Meta diária:</strong> 2 visitas/dia | 8 agendamentos/dia
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CENÁRIOS POSSÍVEIS -->
+    <section class="section section-dark">
+        <h2 class="section-title">Cenários Possíveis</h2>
+        <p class="section-subtitle">Diferentes níveis de resultado</p>
+
+        <table class="cenarios-table fade-in">
+            <thead>
+                <tr>
+                    <th>Cenário</th>
+                    <th>Fechamentos</th>
+                    <th>Valor Total</th>
+                    <th>% Meta</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="cenario-nome">🔥 Otimista (proposta + 5 vendas)</td>
+                    <td>6 vendas</td>
+                    <td><strong>R$ 1.085.000</strong></td>
+                    <td>72%</td>
+                </tr>
+                <tr>
+                    <td class="cenario-nome">💪 Realista (proposta + 3 vendas)</td>
+                    <td>4 vendas</td>
+                    <td><strong>R$ 815.000</strong></td>
+                    <td>54%</td>
+                </tr>
+                <tr>
+                    <td class="cenario-nome">⚠️ Moderado (proposta + 2 vendas)</td>
+                    <td>3 vendas</td>
+                    <td><strong>R$ 685.000</strong></td>
+                    <td>46%</td>
+                </tr>
+                <tr>
+                    <td class="cenario-nome">🚨 Mínimo (só proposta)</td>
+                    <td>1 venda</td>
+                    <td><strong>R$ 280.000</strong></td>
+                    <td>19%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="background: white; border-radius: 25px; padding: 50px; margin-top: 60px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+            <h3 style="font-size: 2rem; margin-bottom: 30px; text-align: center; color: var(--cor-principal);">🎯 Objetivo desta Semana</h3>
+            <p style="font-size: 1.3rem; line-height: 1.8; text-align: center;">
+                Mesmo não atingindo os 100% da meta,<br>
+                <strong>precisamos MAXIMIZAR os resultados!</strong><br><br>
+                Cada venda conta. Cada visita importa.<br>
+                <span style="color: var(--cor-principal); font-weight: 800; font-size: 1.5rem;">
+                    VAMOS DAR O NOSSO MELHOR! 💪
+                </span>
+            </p>
+        </div>
+    </section>
+
+    <!-- PLANO SEMANAL -->
+    <section class="section">
+        <h2 class="section-title">Plano da Semana</h2>
+        <p class="section-subtitle">Segunda a Sábado - Ações Diárias</p>
+
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-day">🔥 SEGUNDA (HOJE) - Dia do Planejamento</div>
+                <div class="timeline-content">
+                    <p><strong>09h-10h:</strong> Reunião de alinhamento - Apresentar plano de ação</p>
+                    <p><strong>10h-12h:</strong> VITÓRIA: Foco total na proposta de R$ 200k</p>
+                    <p><strong>10h-12h:</strong> Demais: Prospecção agressiva + agendamentos</p>
+                    <p><strong>12h-14h:</strong> Horário nobre - ligações</p>
+                    <p><strong>14h-18h:</strong> Continuar agendamentos para terça/quarta</p>
+                    <p><strong>18h-20h:</strong> Horário nobre - follow-up</p>
+                    <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                        <strong>Meta do dia:</strong> VITÓRIA avançar proposta | Equipe: 20 agendamentos por vendedor
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-day">💼 TERÇA - Dia das Visitas</div>
+                <div class="timeline-content">
+                    <p><strong>09h-12h:</strong> Atender visitas agendadas</p>
+                    <p><strong>12h-14h:</strong> Horário nobre - mais agendamentos</p>
+                    <p><strong>14h-18h:</strong> Mais visitas + agendar quarta/quinta</p>
+                    <p><strong>18h-20h:</strong> Follow-up dos contatos</p>
+                    <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                        <strong>Meta do dia:</strong> 12 visitas (equipe) | 2 fechamentos mínimo
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-day">📊 QUARTA - Dia de Avaliação</div>
+                <div class="timeline-content">
+                    <p><strong>09h-12h:</strong> Atender visitas</p>
+                    <p><strong>12h-14h:</strong> REUNIÃO - avaliar progresso e ajustar estratégia</p>
+                    <p><strong>14h-18h:</strong> Retomar visitas com ajustes</p>
+                    <p><strong>18h-20h:</strong> Prospecção + agendamentos finais</p>
+                    <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                        <strong>Checkpoint:</strong> Avaliar resultados e definir ações corretivas
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-day">🎯 QUINTA - Preparação Final</div>
+                <div class="timeline-content">
+                    <p><strong>09h-12h:</strong> Atender todas as visitas possíveis</p>
+                    <p><strong>12h-14h:</strong> Ligar para TODOS os leads mornos</p>
+                    <p><strong>14h-18h:</strong> Agendar MÁXIMO para sexta/sábado</p>
+                    <p><strong>18h-20h:</strong> Confirmar todos agendamentos</p>
+                    <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                        <strong>Meta do dia:</strong> Pipeline CHEIO | 15-20 visitas agendadas para sexta/sábado
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-day">💪 SEXTA - Dia Crucial</div>
+                <div class="timeline-content">
+                    <p><strong>08h:</strong> Confirmar TODOS agendamentos de sábado</p>
+                    <p><strong>09h-18h:</strong> MÁXIMO de visitas possível</p>
+                    <p><strong>18h-20h:</strong> Última confirmação para sábado</p>
+                    <p style="margin-top: 15px; padding: 15px; background: var(--cor-fundo); border-radius: 10px;">
+                        <strong>Meta do dia:</strong> 15 visitas | 3 fechamentos
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in" style="border-left-color: var(--cor-sucesso);">
+                <div class="timeline-day" style="color: var(--cor-sucesso);">🏆 SÁBADO - Dia Decisivo</div>
+                <div class="timeline-content">
+                    <p><strong>08h-09h:</strong> Última confirmação</p>
+                    <p><strong>09h-18h:</strong> DIA COMPLETO DE VISITAS</p>
+                    <p><strong>Preparação especial:</strong> Propostas "irrecusáveis" prontas</p>
+                    <p style="margin-top: 15px; padding: 25px; background: rgba(52, 199, 89, 0.1); border-radius: 10px; border-left: 4px solid var(--cor-sucesso);">
+                        <strong style="font-size: 1.2rem; color: var(--cor-sucesso);">🎯 SÁBADO É O DIA MAIS IMPORTANTE!<br>
+                        Melhor dia para fechamentos - FOCO TOTAL!</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS INDIVIDUAIS -->
+    <section class="section section-dark">
+        <h2 class="section-title">Planos Individuais</h2>
+        <p class="section-subtitle">Ações Específicas para Cada Vendedor</p>
+
+        <!-- VITÓRIA -->
+        <div style="background: white; border-radius: 30px; padding: 60px; margin: 40px 0; box-shadow: 0 20px 60px rgba(0,0,0,0.1); border-top: 8px solid var(--cor-sucesso);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                <h3 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;">VITÓRIA</h3>
+                <span style="padding: 15px 30px; border-radius: 25px; font-weight: 700; font-size: 1.2rem; background: var(--cor-sucesso); color: white;">✅ MELHOR CONVERSÃO</span>
+            </div>
+            <div style="background: var(--cor-fundo); padding: 30px; border-radius: 20px; margin-bottom: 40px; font-size: 1.2rem;">
+                <strong>Situação:</strong> R$ 80.000 (26,67%) | Falta: R$ 220.000<br>
+                <strong>Proposta:</strong> R$ 200.000 (PRIORIDADE!)<br>
+                <strong>Foco:</strong> FECHAR PROPOSTA + MANTER CONVERSÃO 20%
+            </div>
+            <div style="display: grid; gap: 20px;">
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: linear-gradient(135deg, var(--cor-sucesso), #28a745); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">PRIORIDADE ABSOLUTA: PROPOSTA R$ 200K</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">Esta proposta pode te levar a 93% da meta! Foco total em fechar até terça. Se fechar, você praticamente bateu a meta individual!</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: linear-gradient(135deg, var(--cor-sucesso), #28a745); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">CONTINUAR O QUE FUNCIONA</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">Você tem 20% de conversão! Continue usando as mesmas técnicas. Meta: 39 ligações/dia | 5 agendamentos/dia | 2 visitas/dia</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: linear-gradient(135deg, var(--cor-sucesso), #28a745); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">SER REFERÊNCIA PARA EQUIPE</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">Quando possível, compartilhe suas técnicas. Você é a prova que dá para converter!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISAAC -->
+        <div style="background: white; border-radius: 30px; padding: 60px; margin: 40px 0; box-shadow: 0 20px 60px rgba(0,0,0,0.1); border-top: 8px solid var(--cor-aviso);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                <h3 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;">ISAAC</h3>
+                <span style="padding: 15px 30px; border-radius: 25px; font-weight: 700; font-size: 1.2rem; background: var(--cor-aviso); color: white;">⚠️ PRECISA CONVERTER</span>
+            </div>
+            <div style="background: rgba(255, 149, 0, 0.1); padding: 30px; border-radius: 20px; margin-bottom: 40px; font-size: 1.2rem; border: 2px solid var(--cor-aviso);">
+                <strong>Situação:</strong> R$ 0 | Falta: R$ 300.000<br>
+                <strong>Problema:</strong> 9 visitas, 0 fechamentos<br>
+                <strong>Foco:</strong> APRENDER A FECHAR!
+            </div>
+            <div style="display: grid; gap: 20px;">
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: var(--cor-aviso); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">BUSCAR TREINAMENTO</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">Você gera visitas bem (3/semana), mas precisa aprender técnicas de fechamento. Peça ajuda ao gerente!</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: var(--cor-aviso); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">VOLUME MÁXIMO</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">Meta: 47 ligações/dia | 5-6 agendamentos/dia | 3 visitas/dia. Quanto mais visitas, mais chances!</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 20px; padding: 25px; background: var(--cor-fundo); border-radius: 20px;">
+                    <div style="font-size: 2rem; min-width: 60px; height: 60px; background: var(--cor-aviso); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</div>
+                    <div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 700;">QUEBRAR O ZERO</h4>
+                        <p style="color: var(--cor-cinza); line-height: 1.6;">O mais importante é fechar a PRIMEIRA venda. Meta realista: 2-3 vendas esta semana = R$ 270-405k!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEMAIS (resumido) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 40px;">
+            <div style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-top: 8px solid var(--cor-aviso);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 20px; font-weight: 800; color: var(--cor-aviso);">SALATHIEL</h4>
+                <div style="background: var(--cor-fundo); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <strong>Foco:</strong> Converter anúncios em visitas
+                </div>
+                <div style="font-size: 1.05rem; line-height: 1.8;">
+                    <p>• 578 anúncios, só 5 visitas</p>
+                    <p>• <strong>Meta:</strong> 2 visitas/dia | 1-2 vendas na semana</p>
+                    <p>• <strong>Ação:</strong> Melhorar follow-up dos leads</p>
+                </div>
+            </div>
+
+            <div style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-top: 8px solid var(--cor-aviso);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 20px; font-weight: 800; color: var(--cor-aviso);">CAROL</h4>
+                <div style="background: var(--cor-fundo); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <strong>Foco:</strong> Aumentar visitas urgente
+                </div>
+                <div style="font-size: 1.05rem; line-height: 1.8;">
+                    <p>• Apenas 2 visitas em 3 semanas</p>
+                    <p>• <strong>Meta:</strong> 2 visitas/dia | 1-2 vendas na semana</p>
+                    <p>• <strong>Ação:</strong> Melhorar conversão agend→visita</p>
+                </div>
+            </div>
+
+            <div style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-top: 8px solid var(--cor-aviso);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 20px; font-weight: 800; color: var(--cor-aviso);">RAFAELA</h4>
+                <div style="background: var(--cor-fundo); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <strong>Foco:</strong> Situação mais crítica
+                </div>
+                <div style="font-size: 1.05rem; line-height: 1.8;">
+                    <p>• 1 visita em 3 semanas</p>
+                    <p>• <strong>Meta:</strong> 2 visitas/dia | 1 venda na semana</p>
+                    <p>• <strong>Ação:</strong> Apoio máximo do gerente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <h2>Vamos Dar o Nosso Melhor! 💪</h2>
+        <p>Cada visita importa. Cada ligação conta.</p>
+        <div style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin: 60px 0; line-height: 1.4;">
+            Não desistam!<br>
+            <span style="color: var(--cor-principal);">JUNTOS SOMOS MAIS FORTES!</span>
+        </div>
+        <p style="font-size: 1.5rem; max-width: 800px; margin: 0 auto;">
+            "O sucesso é a soma de pequenos esforços repetidos dia após dia."
+        </p>
+    </section>
+
+    <script>
+        // Fade in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Progress bar animation
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                progressFill.style.width = '5.33%';
+            }
+        });
+    </script>
+</body>
+</html>
